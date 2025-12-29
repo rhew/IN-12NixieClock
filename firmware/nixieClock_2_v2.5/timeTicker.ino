@@ -35,7 +35,15 @@ void calculateTime() {
       if (hrs > 23) hrs = 0;
       changeBright();
     }
-    if (newTimeFlag) setNewTime();         // обновляем массив времени
+    if (displayOverrideActive) {
+      if ((long)(millis() - displayOverrideUntilMs) >= 0) {
+        displayOverrideActive = false;
+        newTimeFlag = true;
+        setNewTime();
+      }
+    } else if (newTimeFlag) {
+      setNewTime();         // обновляем массив времени
+    }
 
     /*
         if (mode == 0) sendTime(hrs, mins);

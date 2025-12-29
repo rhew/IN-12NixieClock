@@ -58,11 +58,13 @@ void buttonsTick() {
   } else if (curMode == 0) {
     // Short press of Set button triggers 5:00 override
     if (btnSet.isClick()) {
-        newTimeFlag = true;
-        newTime[0] = 1;
-        newTime[1] = 7;
-        newTime[2] = 0;
-        newTime[3] = 0;
+      displayOverrideActive = true;
+      displayOverrideUntilMs = millis() + DISPLAY_OVERRIDE_DURATION_MS;
+      newTimeFlag = true;
+      newTime[0] = 1;
+      newTime[1] = 7;
+      newTime[2] = 0;
+      newTime[3] = 0;
     }
     // переключение эффектов цифр
     if (btnR.isClick()) {
